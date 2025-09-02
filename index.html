@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ভেক্টর সম্পর্কিত উন্নত কুইজ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      padding-top: 2rem;
+      background: linear-gradient(to bottom, #a1c4fd, #c2e9fb);
+    }
+    .question {
+      transition: all 0.3s ease;
+    }
+    .question.correct {
+      background-color: #d4edda;
+      border-color: #c3e6cb;
+    }
+    .question.incorrect {
+      background-color: #f8d7da;
+      border-color: #f5c6cb;
+    }
+    .result {
+      display: none;
+    }
+    .feedback {
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center min-h-screen">
+  <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-3xl border-4 border-indigo-300">
+    <h1 class="text-3xl font-extrabold mb-4 text-center text-purple-700">ভেক্টর সম্পর্কিত উন্নত কুইজ</h1>
+    <p class="text-center mb-6 text-lg font-semibold text-teal-600">মোট মার্কস: 30 | সময়: <span id="timer" class="text-pink-600">15:00</span> | ভুল উত্তরে নেতিবাচক মার্কস: -0.25</p>
+    <form id="quiz-form" class="space-y-8">
+      <!-- Question 1 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১. দুটি ভেক্টর A এবং B-এর জন্য |A| = 5, |B| = 12, এবং A·B = 30। দুটি ভেক্টরের মধ্যবর্তী কোণ θ কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q1" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 30°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q1" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 60°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q1" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 90°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q1" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 120°
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 2 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২. ভেক্টর P এবং Q-এর মধ্যবর্তী কোণ θ = 90°, |P| = 3, |Q| = 4। ভেক্টর P × Q-এর মান কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q2" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 7
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q2" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 12
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q2" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 15
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q2" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 0
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 3 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">৩. তিনটি ভেক্টর A, B, C-এর জন্য A + B + C = 0। যদি |A| = |B| = |C| = 1, তাহলে A এবং B-এর মধ্যবর্তী কোণ কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q3" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 60°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q3" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 90°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q3" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 120°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q3" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 180°
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 4 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">৪. একটি ভেক্টর U = 2i + 3j - k। এর ইউনিট ভেক্টর কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q4" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) (2i + 3j - k)/√14
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q4" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) (2i + 3j - k)/√4
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q4" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) (2i + 3j - k)/√11
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q4" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) (2i + 3j - k)/14
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 5 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">৫. ভেক্টর A = 4i + 3j, B = 3i - 4j। A এবং B-এর মধ্যবর্তী কোণ θ-এর cos θ কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q5" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 0
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q5" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 1
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q5" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) -1
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q5" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 0.5
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 6 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">৬. ভেক্টর P = 5i + 12j, Q = 12i - 5j। P এবং Q-এর ক্রস প্রোডাক্ট |P × Q| কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q6" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 60
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q6" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 119
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q6" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 169
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q6" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 0
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 7 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">৭. যদি A · B = 0 এবং |A| = 5, |B| = 0, তাহলে A এবং B-এর মধ্যবর্তী কোণ কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q7" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 0°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q7" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 90°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q7" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 180°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q7" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) অসম্ভব, কারণ |B| = 0
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 8 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">৮. ভেক্টর R = P + Q, যেখানে P = 3i + 4j, Q = 4i + 3j। |R| কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q8" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 5
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q8" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 7
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q8" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) √50
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q8" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) √58
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 9 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">৯. তিনটি ভেক্টর A, B, C কপ্ল্যানার হলে, A · (B × C) = ?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q9" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) |A||B||C|
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q9" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 0
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q9" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) A + B + C
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q9" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) A - B - C
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 10 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১০. ভেক্টর A = i + j + k, B = i - j + k। A এবং B-এর মধ্যবর্তী কোণ θ-এর tan θ কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q10" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 1
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q10" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) √2
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q10" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 1/√2
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q10" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 0
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 11 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১১. যদি ভেক্টর P এবং Q-এর কোণ θ = 60°, |P| = 10, |Q| = 5, P · Q = ?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q11" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 25
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q11" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 50
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q11" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 25√3
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q11" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 50√3
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 12 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১২. ভেক্টর A = 2i + 2j + 2k। এর সাথে সমান্তরাল ইউনিট ভেক্টর কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q12" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) i + j + k
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q12" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) (i + j + k)/2
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q12" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) (i + j + k)/√3
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q12" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) (i + j + k)/3
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 13 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১৩. দুটি ভেক্টর A এবং B-এর জন্য A + B = A - B। তাহলে B = ?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q13" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) A
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q13" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) -A
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q13" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 0
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q13" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 2A
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 14 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১৪. ভেক্টর P = 3i + 4j - 5k, Q = -3i - 4j + 5k। P এবং Q-এর কোণ কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q14" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 0°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q14" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 90°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q14" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 180°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q14" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 60°
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 15 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১৫. যদি A · B = |A × B|, তাহলে θ = ?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q15" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 0°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q15" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 45°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q15" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 90°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q15" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 135°
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 16 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১৬. ভেক্টর A = 6i - 8j, B = 8i + 6j। A এবং B-এর মধ্যবর্তী কোণ θ-এর sin θ কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q16" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 0
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q16" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 1
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q16" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 0.5
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q16" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) √2/2
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 17 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১৭. তিনটি ভেক্টর A, B, C-এর জন্য A = B + C, |A| = |B| = |C|। A এবং B-এর মধ্যবর্তী কোণ কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q17" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 60°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q17" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 90°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q17" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 120°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q17" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 150°
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 18 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১৮. ভেক্টর U = 4i + 3j, V = 3i - 4j। U × V-এর মান কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q18" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 25k
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q18" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) -25k
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q18" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 0
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q18" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 7k
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 19 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">১৯. যদি ভেক্টর P এবং Q সমান্তরাল, তাহলে P × Q = ?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q19" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) P · Q
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q19" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) |P||Q|
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q19" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 0
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q19" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) P + Q
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 20 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২০. ভেক্টর A = i + 2j + 3k, B = 2i + 3j + k। A · B = ?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q20" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 11
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q20" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 13
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q20" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 14
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q20" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 15
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 21 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২১. ভেক্টর R = A - B, যেখানে A = 5i + 12j, B = 12i - 5j। |R| কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q21" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 13
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q21" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 17
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q21" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 26
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q21" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 30
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 22 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২২. যদি A · B = A · C, এবং A ≠ 0, তাহলে B = C?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q22" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) সত্য
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q22" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) মিথ্যা, যদি B এবং C A-এর সাথে সমান কোণ করে
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q22" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) মিথ্যা, যদি B এবং C A-এর লম্ব
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q22" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) সত্য, যদি A, B, C কপ্ল্যানার
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 23 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২৩. ভেক্টর P = 3i + 4j, Q = 4i + 3j, R = P × Q। R-এর দিক কোন দিকে?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q23" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) k
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q23" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) -k
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q23" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) i
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q23" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) j
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 24 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২৪. যদি A + B = C, এবং |A| = |B| = |C|, তাহলে A এবং B-এর মধ্যবর্তী কোণ কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q24" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 0°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q24" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 60°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q24" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 90°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q24" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 120°
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 25 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২৫. ভেক্টর U = 2i - 3j + 6k। U-এর মান |U| কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q25" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 7
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q25" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) √49
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q25" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) √61
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q25" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) √7
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 26 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২৬. দুটি ভেক্টর A এবং B-এর জন্য cos θ = 1, তাহলে θ = ?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q26" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 0°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q26" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 90°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q26" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 180°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q26" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 270°
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 27 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২৭. ভেক্টর A = i + j, B = i - j। A · B = ?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q27" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 0
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q27" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 2
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q27" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) -2
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q27" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 1
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 28 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২৮. যদি A × B = 0, তাহলে A এবং B-এর মধ্যবর্তী কোণ কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q28" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 0°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q28" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 90°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q28" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 180°
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q28" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) (ক) বা (গ)
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 29 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">২৯. ভেক্টর P = 5i, Q = 12j। P + Q-এর মান |P + Q| কত?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q29" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) 13
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q29" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) 17
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q29" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) 5
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q29" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) 12
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <!-- Question 30 -->
+      <div class="question bg-indigo-50 p-4 rounded-lg">
+        <p class="text-lg font-semibold text-indigo-800">৩০. তিনটি ভেক্টর A, B, C-এর জন্য A · (B + C) = A · B + A · C। এটি কোন নিয়ম?</p>
+        <div class="space-y-3">
+          <label class="flex items-center">
+            <input type="radio" name="q30" value="a" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ক) কমিউটেটিভ
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q30" value="b" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (খ) অ্যাসোসিয়েটিভ
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q30" value="c" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (গ) ডিস্ট্রিবিউটিভ
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="q30" value="d" class="mr-2 text-indigo-600 focus:ring-indigo-500"> (ঘ) ভেক্টর যোগ
+          </label>
+        </div>
+        <p class="feedback text-sm hidden"></p>
+      </div>
+      <button type="button" id="submit-quiz" class="mt-6 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">জমা দিন</button>
+    </form>
+    <div id="result" class="result mt-6 p-4 bg-white rounded-lg text-center">
+      <h2 class="text-2xl font-bold text-indigo-800">আপনার ফলাফল</h2>
+      <p id="score" class="text-lg text-teal-600"></p>
+      <button id="retry" class="mt-4 bg-teal-600 text-white py-2 px-4 rounded-lg hover:bg-teal-700">আবার চালান</button>
+    </div>
+  </div>
+
+  <script>
+    const answers = {
+      q1: 'b', q2: 'b', q3: 'c', q4: 'a', q5: 'a', q6: 'b', q7: 'd', q8: 'd',
+      q9: 'b', q10: 'b', q11: 'a', q12: 'c', q13: 'c', q14: 'c', q15: 'b',
+      q16: 'b', q17: 'a', q18: 'a', q19: 'c', q20: 'a', q21: 'c', q22: 'b',
+      q23: 'a', q24: 'd', q25: 'c', q26: 'a', q27: 'a', q28: 'd', q29: 'a', q30: 'c'
+    };
+
+    let timeLeft = 900; // 15 minutes in seconds
+    const timerDisplay = document.getElementById('timer');
+    const quizForm = document.getElementById('quiz-form');
+    const submitButton = document.getElementById('submit-quiz');
+    const resultDiv = document.getElementById('result');
+    const scoreDisplay = document.getElementById('score');
+    const retryButton = document.getElementById('retry');
+
+    // Timer
+    const timer = setInterval(() => {
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        calculateScore();
+      } else {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        timeLeft--;
+      }
+    }, 1000);
+
+    // Real-time feedback
+    quizForm.addEventListener('change', (e) => {
+      const question = e.target.closest('.question');
+      const selected = question.querySelector(`input[name="${e.target.name}"]:checked`);
+      const feedback = question.querySelector('.feedback');
+      if (selected) {
+        const isCorrect = selected.value === answers[e.target.name];
+        feedback.textContent = isCorrect ? 'সঠিক উত্তর!' : 'ভুল উত্তর!';
+        feedback.classList.remove('hidden');
+        feedback.classList.add(isCorrect ? 'text-green-600' : 'text-red-600');
+        question.classList.remove('correct', 'incorrect');
+        question.classList.add(isCorrect ? 'correct' : 'incorrect');
+      }
+    });
+
+    // Calculate and display score
+    function calculateScore() {
+      let score = 0;
+      const questions = document.querySelectorAll('.question');
+      questions.forEach(question => {
+        const selected = question.querySelector(`input[name="${question.querySelector('input').name}"]:checked`);
+        if (selected) {
+          score += selected.value === answers[selected.name] ? 1 : -0.25;
+        }
+      });
+      score = Math.max(0, score); // Ensure score doesn't go below 0
+      scoreDisplay.textContent = `আপনার স্কোর: ${score} / 30`;
+      quizForm.style.display = 'none';
+      resultDiv.style.display = 'block';
+    }
+
+    // Submit quiz
+    submitButton.addEventListener('click', () => {
+      clearInterval(timer);
+      calculateScore();
+    });
+
+    // Retry quiz
+    retryButton.addEventListener('click', () => {
+      location.reload();
+    });
+  </script>
+</body>
+</html>
